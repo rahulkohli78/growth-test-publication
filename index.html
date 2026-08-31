@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Growth Test examines how Australian airport growth has been redistributing before Western Sydney International opens, and what WSI's published planning scale does and does not tell us about where future passengers will come from.">
+<title>The Growth Test | Decision Evidence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  color-scheme:light dark;
+  --bg:#F1F0E9;--paper:#FBFAF6;--ink:#282D2A;--body:#454A45;--muted:#6B726B;
+  --rule:#D8D5CC;--navy:#173A5E;--accent:#173A5E;--accent-soft:#E6E9E8;--white:#fff;
+  --page-max:1080px;--read-max:800px;--evidence-max:800px;--rail:150px;--gap:40px;--space-s:24px;--space-m:48px;--space-l:72px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',Arial,Helvetica,sans-serif;background:var(--bg);color:var(--body);
+  line-height:1.64;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:var(--navy)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.page{width:min(100% - 36px,1080px);margin:0 auto;padding:44px 0 72px}
+.masthead,.section,.footer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:36px}
+.masthead{padding:20px 0 58px}
+.kicker,.section-label{font-size:10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--navy);padding-top:5px}
+.hero h1{
+  color:var(--ink);max-width:820px;font-size:clamp(42px,5.8vw,68px);line-height:1.01;
+  letter-spacing:-.048em;font-weight:500;margin-bottom:18px;text-wrap:balance
+}
+.deck{max-width:var(--read-max);font-size:20px;line-height:1.45;color:var(--ink);letter-spacing:-.016em;text-wrap:pretty}
+.hero-copy{max-width:var(--read-max);margin-top:18px;font-size:16.5px;line-height:1.64;color:var(--muted);text-wrap:pretty}
+.section{padding:var(--space-m) 0;border-top:1px solid var(--rule)}
+.content{width:100%;max-width:none;min-width:0;margin:0}
+.reading{width:min(100%,700px);max-width:var(--read-max);margin:0}
+.reading p,.content>p{font-size:16.5px;margin-bottom:17px;line-height:1.64;text-wrap:pretty}
+.transition{max-width:var(--read-max);padding-top:6px;font-size:clamp(27px,3.2vw,37px);line-height:1.19;letter-spacing:-.03em;color:var(--ink);font-weight:500}
+.reframe-lockup{max-width:var(--read-max);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.72fr);gap:clamp(48px,7vw,88px);align-items:end;padding:8px 0 4px}
+.reframe-question{font-size:clamp(28px,3.5vw,42px);line-height:1.16;letter-spacing:-.035em;color:var(--ink);font-weight:500;margin:0;text-wrap:balance}
+.reframe-premise{font-size:clamp(17px,1.8vw,21px);line-height:1.42;color:var(--accent);font-weight:600;margin:0;padding:14px 0 3px;border-top:2px solid var(--accent)}
+
+.finding-lead{
+  max-width:var(--read-max);font-size:clamp(30px,3.7vw,44px)!important;line-height:1.16!important;
+  letter-spacing:-.038em;color:var(--ink);font-weight:500;margin-bottom:18px!important;text-wrap:balance
+}
+.finding-qualification{
+  max-width:800px;font-size:clamp(21px,2.4vw,28px)!important;line-height:1.35!important;
+  letter-spacing:-.025em;color:var(--ink);font-weight:500;margin-bottom:40px!important
+}
+.finding-qualification strong{display:block;color:var(--accent);font-weight:600;margin-top:.55rem}
+.metric{
+  max-width:var(--read-max);display:flex;align-items:baseline;gap:16px;padding:4px 0 26px;
+  margin:0 0 28px;border-bottom:1px solid var(--rule)
+}
+.metric-value{font-size:clamp(40px,5vw,60px);line-height:1;letter-spacing:-.05em;font-weight:500;color:var(--accent);font-feature-settings:'tnum'}
+.metric-route{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.metric-caption{display:none}
+.meaning-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;max-width:var(--read-max);margin:0 0 34px}
+.meaning{border-top:1px solid var(--rule);padding-top:12px}
+.meaning-label{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--navy);margin-bottom:6px}
+.meaning p{font-size:14px!important;color:var(--muted);margin:0!important;line-height:1.55!important}
+.pullquote{color:var(--ink);max-width:800px;margin-top:38px;padding:18px 0 18px 24px;border-left:3px solid var(--accent);font-size:clamp(24px,2.7vw,31px);line-height:1.3;letter-spacing:-.023em;font-weight:500}
+
+.figure-card,.tool-card{width:100%;max-width:var(--read-max);margin:var(--space-s) 0 0;border-top:1px solid var(--rule)}
+.tool-caption{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px;padding:14px 0 10px;margin:0}
+.tool-caption strong{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--navy);font-weight:700}
+.tool-caption span{font-size:12.5px;color:var(--muted);justify-self:end;text-align:right}
+iframe{width:100%;border:0;background:var(--paper);display:block}
+.study-frame{width:100%;height:600px;border:1px solid #D8D5CC;border-radius:10px;display:block}.mix-frame{width:100%;height:400px;border:1px solid #D8D5CC;border-radius:10px;display:block}
+.tool-link{width:100%;max-width:none;margin:12px 0 0;padding:0;font-size:13px}
+.tool-note,.nt-note{width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+.tool-link a,.footer a,.engage a{color:var(--navy);text-decoration:none}
+.tool-link a:hover,.footer a:hover,.engage a:hover{text-decoration:underline}
+
+/* Insight 03: equal comparison before the visual. */
+.forecast-compare{max-width:800px;display:grid;grid-template-columns:1fr 1fr;gap:0;margin:30px 0 10px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.forecast-cell{padding:22px 24px 24px 0}
+.forecast-cell+ .forecast-cell{border-left:1px solid var(--rule);padding-left:30px}
+.forecast-label{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
+.forecast-value{font-size:clamp(38px,4.8vw,56px);line-height:1;letter-spacing:-.045em;color:var(--ink);font-weight:500}
+.forecast-year{margin-top:7px;font-size:12px;color:var(--muted)}
+.forecast-gap{max-width:800px;text-align:center;padding:13px 0 0;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+
+/* Method / diagnostic: common rail, less indentation and vertical sprawl. */
+.framework{border-top:1px solid var(--rule);margin-top:20px;max-width:var(--read-max)}
+details{border-bottom:1px solid var(--rule)}
+details .detail{max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(.4,0,.2,1)}
+details[open] .detail{max-height:900px}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:17px 0;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary:hover .sum-title{color:var(--accent)}
+.num{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--navy)}
+.sum-title{font-size:16.5px;font-weight:500;color:var(--ink);transition:color .15s}
+.sum-sub{display:block;margin-top:3px;font-size:13.5px;line-height:1.4;color:var(--muted);font-weight:400}
+.toggle-icon{font-size:20px;color:var(--navy);width:20px;text-align:center}
+.toggle-icon::before{content:"+"}details[open] .toggle-icon::before{content:"−"}
+.detail{max-width:var(--read-max);padding:0 0 22px 50px;color:var(--body);font-size:15px}
+.detail p{margin-bottom:13px;color:var(--muted);line-height:1.65}
+.detail blockquote{margin-top:16px;padding-left:17px;border-left:2px solid var(--accent);color:var(--ink);font-size:17px;line-height:1.5;font-weight:500}
+
+.boundary-statement{color:var(--ink);max-width:var(--read-max);padding-top:28px;border-top:3px solid var(--accent);font-size:clamp(27px,3.4vw,39px);line-height:1.16;letter-spacing:-.03em;margin-bottom:30px;font-weight:500}
+.boundary-list{list-style:none;max-width:800px;border-top:1px solid var(--rule);margin-top:24px}
+.boundary-list li{padding:13px 0;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.55;color:var(--muted)}
+.close{max-width:var(--read-max)}.close p{font-size:17px;margin-bottom:17px;line-height:1.64}
+.next-question{margin-top:28px;padding:18px 0 0 20px;border-left:3px solid var(--accent);color:var(--ink);font-size:22px;line-height:1.36;letter-spacing:-.02em;font-weight:500}
+.closing-silence{display:grid;grid-template-columns:var(--rail) minmax(0,var(--read-max));gap:var(--gap);margin:18px 0 58px}
+.closing-silence>span{grid-column:2;max-width:820px;padding:22px 0 0;color:var(--ink);font-size:clamp(24px,2.8vw,32px);line-height:1.28;letter-spacing:-.026em;font-weight:500}
+
+/* One quiet, disposable contact endnote. Lovable can replace this later. */
+.engage{background:transparent;padding:42px 0;border-top:1px solid var(--rule)}
+.engage-intro{max-width:var(--read-max);color:var(--ink);font-size:17px!important;line-height:1.55!important;font-weight:500}
+.engage-link{display:inline-block;margin-top:4px;color:var(--navy)!important;font-size:15px;font-weight:600;text-decoration:none!important}
+.footer{padding-top:22px;margin-top:8px;border-top:1px solid var(--rule);color:var(--muted);font-size:11.5px;line-height:1.75}.footer>div:last-child,.footer-contact{grid-column:2;width:100%;max-width:none;margin:0}
+.footer-contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.sep{color:var(--muted)}
+
+
+.engage-link{margin-top:16px}.engage-link a,.top-tool-link a{color:var(--accent);text-decoration:none;font-weight:500;border-bottom:1px solid var(--accent);padding-bottom:2px}.engage-link a:hover,.top-tool-link a:hover{opacity:.7}.top-tool-wrap{margin:-30px auto 26px}.top-tool-link{margin:0}
+.engagement-panel{width:100%;margin:0;padding:24px;border:1px solid var(--navy);border-radius:12px;background:var(--paper)}
+.engagement-panel h3{margin:0 0 3px;color:var(--ink);font-size:17px;line-height:1.4;font-weight:700}
+.engagement-panel p{max-width:700px;margin:0 0 18px!important;color:var(--body);font-size:15.5px!important;line-height:1.45!important}
+.engagement-panel a{display:inline-block;padding:12px 18px;border-radius:7px;background:var(--navy);color:var(--paper);font-size:13px;font-weight:600;text-decoration:none}
+.engagement-panel a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#171A19;--paper:#202422;--ink:#F0F1EC;--body:#D4D8D2;--muted:#A6ADA6;
+    --rule:#3B413D;--navy:#8FB2D1;--accent:#8FB2D1;--accent-soft:#252C31;--white:#F7F7F3;
+  }
+  iframe{background:#F1F0E9} /* tools retain their own unchanged visual system */
+}
+@media(min-width:801px) and (max-width:1024px){
+  :root{--rail:112px;--gap:28px}
+  .page{width:min(calc(100% - 48px),980px)}
+  .reading{max-width:var(--read-max)}
+}
+@media(max-width:1000px){.reframe-lockup{grid-template-columns:1fr;gap:24px}.reframe-premise{max-width:640px}}
+@media(max-width:800px){
+  .page{width:min(calc(100% - 36px),760px)}
+  .masthead,.section,.footer{grid-template-columns:1fr;gap:16px}.footer>div:last-child,.footer-contact{grid-column:1}
+  .kicker,.section-label{padding-top:0}
+  .reframe-lockup{grid-template-columns:1fr;gap:24px}.reframe-premise{max-width:520px}
+  .closing-silence{display:block;margin:4px 0 44px}
+  .meaning-grid{gap:22px}
+  .study-frame{width:100%;height:600px;border:1px solid #D8D5CC;border-radius:10px;display:block}.mix-frame{width:100%;height:400px;border:1px solid #D8D5CC;border-radius:10px;display:block}
+}
+@media(max-width:600px){
+  .page{width:min(calc(100% - 28px),600px);padding-top:18px}
+  .masthead{padding:10px 0 40px}.section{padding:var(--space-m) 0}
+  .hero h1{font-size:clamp(40px,12vw,48px);line-height:1.03}
+  .deck{font-size:18px}.reading p,.content>p{font-size:16px}
+  .finding-qualification strong{margin-top:.7rem}
+  .metric{display:block}.metric-route{display:block;margin-top:8px}
+  .meaning-grid{grid-template-columns:1fr;gap:20px}
+  .forecast-compare{grid-template-columns:1fr}
+  .forecast-cell{padding:20px 0}
+  .forecast-cell+ .forecast-cell{border-left:0;border-top:1px solid var(--rule);padding-left:0}
+  .forecast-gap{text-align:left}
+  .pullquote,.next-question{font-size:20px}
+  summary{grid-template-columns:32px 1fr auto;gap:8px}
+  .detail{padding-left:40px}
+  .study-frame{width:100%;height:600px;border:1px solid #D8D5CC;border-radius:10px;display:block}.mix-frame{width:100%;height:400px;border:1px solid #D8D5CC;border-radius:10px;display:block}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}details .detail{transition:none}.sum-title{transition:none}
+}
+@media print{
+  :root{--bg:#fff;--paper:#fff;--ink:#111;--body:#222;--muted:#555;--rule:#ccc;--navy:#173A5E;--accent:#173A5E}
+  body{background:#fff}
+  .page{width:100%;max-width:none;padding:0}
+  .section{break-inside:avoid-page}
+  iframe{display:none}
+  .tool-card::after{content:"Interactive evidence available in the digital publication.";display:block;padding:12px 0;color:#555;font-size:12px}
+}
+
+</style>
+
+
+
+
+</head>
+<body>
+<div class="page">
+<header class="masthead">
+  <div class="kicker">Aviation System Analysis</div>
+  <div class="hero">
+    <h1>The Growth Test</h1>
+    <p class="deck">A second airport does not simply divide a market. It changes how growth finds a home.</p>
+    <p class="hero-copy">Western Sydney International has a planning case that puts the airport at 19.3 million passengers by 2045. Where those passengers come from is a different question, and even the forecasts that agree on the total do not agree on its shape.</p>
+  </div>
+</header>
+
+<div class="page top-tool-wrap"><p class="top-tool-link"><a href="airport-study.html">Explore the interactive →</a></p></div>
+<section class="section">
+  <div class="section-label">The reframe</div>
+  <div class="content">
+    <div class="reframe-lockup">
+      <p class="reframe-question">The familiar question is how much of WSI's traffic will come from Sydney Airport.</p>
+      <p class="reframe-premise">It assumes a fixed market waiting to be divided.</p>
+    </div>
+    <div class="reading" style="margin-top:28px">
+      <p>Australia's aviation map is already changing before WSI carries a passenger. Sydney Airport continued to grow. Other airports grew faster. Growth spread more widely across the national airport system.</p>
+      <p>WSI enters a system already in motion.</p>
+      <p>Volume tells us how large an airport becomes. <strong>Source tells us what its growth changes.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">The central finding</div>
+  <div class="content">
+    <div class="reading">
+      <p class="finding-lead">Australia's airport system began redistributing growth before WSI opens.</p>
+      <p class="finding-qualification">WSI's planning case gives that growth a new destination.<strong>It does not tell us where the passengers will come from.</strong></p>
+    </div>
+    <div class="metric"><div class="metric-value">19.3m</div><div class="metric-route">WSI planning case · 2045</div><div class="metric-caption">2045 passengers</div></div>
+    <div class="meaning-grid">
+      <div class="meaning"><div class="meaning-label">What the number means</div><p>The scale WSI's planning case assigns to the airport.</p></div>
+      <div class="meaning"><div class="meaning-label">What it does not mean</div><p>Traffic lost by Sydney Airport, a capture rate, or a measured division of demand between the two airports.</p></div>
+    </div>
+    <div class="reading">
+      <p>A passenger transferred from Sydney Airport, one recaptured from another gateway, one accommodated as Western Sydney grows, and one whose journey WSI enables all appear identically in the headline total. Their consequences are not.</p>
+    </div>
+    <div class="pullquote">The value of the analysis is not another passenger forecast. It lies in revealing what the forecast leaves hidden.</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Insight 01</div>
+  <div class="content">
+    <div class="transition">The system moved before the airport did.</div>
+    <div class="reading" style="margin-top:28px">
+      <p>Sydney Airport's national share declined in both domestic, including regional, and international traffic. The shift remains visible against both pre-COVID benchmarks, the year ending March 2019 and the 2017 to 2019 average. It holds when the comparison excludes Brisbane and Perth.</p>
+      <p>The shift extends beyond the rise of those two. Melbourne, Brisbane, Perth and the wider network have their own catchments, airline networks and reasons to grow. The data does not reduce their growth to traffic Sydney Airport could not accommodate.</p>
+    </div>
+    <div class="pullquote">Airport data shows where growth landed, not where the passengers came from.</div>
+    <div class="tool-card">
+      <div class="tool-caption"><strong>Where Australia's air travel growth went</strong><span>2019 to 2026</span></div>
+      <iframe id="studyFrame" class="study-frame" frameborder="0" src="airport-study.html" title="Where Australia's air travel growth went" loading="lazy"></iframe>
+      <p class="tool-link"><a href="airport-study.html">Open the interactive study in a new page →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Insight 02</div>
+  <div class="content">
+    <div class="transition">One airport can carry two different signals.</div>
+    <div class="reading" style="margin-top:28px">
+      <p>Sydney Airport carried more domestic and regional passengers while its aircraft movements grew more slowly than the national market. It carried more passengers through each movement. Larger aircraft, fuller flights, or both could explain the change, and the signal survives the historical stress tests.</p>
+      <p>International traffic tells a different story. Sydney Airport's international share declined while growth spread across more Australian gateways, but the remaining difference falls within the known gap between the airline and airport datasets.</p>
+      <p>The same airport occupies different positions in different markets. In one the shift is clear and its mechanism is not. In the other the shift itself sits inside the margin between two data sources.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Insight 03</div>
+  <div class="content">
+    <div class="transition">Similar totals can conceal different futures.</div>
+    <div class="reading" style="margin-top:28px">
+      <p>The published plans for Sydney Airport and WSI together reach 91.9 million passengers in 2045. A separate Sydney basin scenario extends pre-COVID national growth to approximately 89.0 million.</p>
+      <p>The totals sit 3.3% apart. From a distance they appear to describe the same future.</p>
+    </div>
+    <div class="forecast-compare" aria-label="2045 passenger total comparison">
+      <div class="forecast-cell">
+        <div class="forecast-label">Published airport plans</div>
+        <div class="forecast-value">91.9m</div>
+        <div class="forecast-year">2045 passengers</div>
+      </div>
+      <div class="forecast-cell">
+        <div class="forecast-label">Independent basin scenario</div>
+        <div class="forecast-value">89.0m</div>
+        <div class="forecast-year">2045 passengers</div>
+      </div>
+    </div>
+    <div class="forecast-gap">3.3% apart</div>
+    <div class="tool-card">
+      <div class="tool-caption"><strong>Two forecasts, two shapes</strong><span>2045 passenger mix</span></div>
+      <iframe id="mixFrame" class="mix-frame" frameborder="0" src="insight-03-mix-reveal.html" title="Two forecasts, two shapes" loading="lazy"></iframe>
+      <p class="tool-link"><a href="insight-03-mix-reveal.html">Open the mix reveal in a new page →</a></p>
+    </div>
+    <div class="reading" style="margin-top:34px"><p>Look inside the total and the paths separate. The published plans carry 17% more domestic and regional passengers, and 7% fewer international passengers, than the independent scenario.</p></div>
+    <div class="pullquote">The totals nearly reconcile. The shape of growth does not.</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">How to read this</div>
+  <div class="content">
+    <p>Four choices shape the analysis. Each marks a limit as much as a method.</p>
+    <div class="framework">
+      <details open><summary><span class="num">01</span><span class="sum-title">Why begin with the national system?<span class="sum-sub">The baseline has to exist before WSI does.</span></span><span class="toggle-icon" aria-hidden="true"></span></summary><div class="detail"><p>The analysis measures airport shares from 2010 to 2026 before introducing WSI. A starting point cannot be created by an airport that has not yet opened.</p><blockquote>The historical system is the baseline. WSI is the intervention.</blockquote></div></details>
+      <details><summary><span class="num">02</span><span class="sum-title">Why separate domestic from international?<span class="sum-sub">One airport-wide result hides two different markets.</span></span><span class="toggle-icon" aria-hidden="true"></span></summary><div class="detail"><p>Domestic and international traffic carry different signals. Separating them allows the analysis to identify those signals rather than average them into one airport-wide result.</p><blockquote>The same airport can occupy different positions in different markets.</blockquote></div></details>
+      <details><summary><span class="num">03</span><span class="sum-title">Why compare the mix and not only the total?<span class="sum-sub">Similar totals can rest on different assumptions.</span></span><span class="toggle-icon" aria-hidden="true"></span></summary><div class="detail"><p>The published airport plans and independent Sydney basin scenario nearly reconcile on total passengers in 2045. Their domestic and international compositions do not. The mix reveals the divergence that the headline total conceals.</p><blockquote>Agreement on scale is not agreement on shape.</blockquote></div></details>
+      <details><summary><span class="num">04</span><span class="sum-title">Why leave WSI's traffic source unallocated?<span class="sum-sub">A plausible allocation would still be an invented one.</span></span><span class="toggle-icon" aria-hidden="true"></span></summary><div class="detail"><p>The available historical airport data cannot divide WSI's future passengers between transfer from Sydney Airport, recapture from another gateway, accommodated growth, organic growth and induced demand. The analysis therefore does not manufacture a capture rate.</p><blockquote>Knowing where the evidence stops is part of the result.</blockquote></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Decision boundaries</div>
+  <div class="content">
+    <div class="boundary-statement">The historical record reveals the pattern. It cannot prove what caused it.</div>
+    <p>The analysis cannot tell us:</p>
+    <ul class="boundary-list">
+      <li>How much WSI traffic will transfer from Sydney Airport</li>
+      <li>Whether Sydney Airport displaced growth elsewhere</li>
+      <li>What Sydney Airport's practical airport-wide capacity is</li>
+      <li>How future traffic will divide between transfer, recapture, organic growth and induced demand</li>
+      <li>Which published forecast will ultimately prove closest to the realised market</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">The next analytical question</div>
+  <div class="content">
+    <div class="close">
+      <p>WSI's opening changes the evidence. Routes will begin, airlines will adjust, and Sydney Airport services may move, duplicate, grow or hold. Passenger-origin evidence will begin to separate transfer from recapture, accommodated growth and induced demand.</p>
+      <div class="next-question">What changes at WSI, what changes elsewhere, and can the two be genuinely connected?</div>
+    </div>
+  </div>
+</section>
+
+<div class="closing-silence"><span>WSI's planning case sets its scale. The system around it will reveal its role.</span></div>
+
+<section class="section">
+  <div class="section-label">Evidence and method</div>
+  <div class="content">
+    <div class="framework">
+      <details>
+        <summary><span class="num">+</span><span class="sum-title">Evidence, definitions and validation<span class="sum-sub">Open the analytical audit trail.</span></span><span class="toggle-icon" aria-hidden="true"></span></summary>
+        <div class="detail reading"><p>The analysis uses audited BITRE airport passenger and aircraft-movement data for rolling years ending March 2010 to 2026, domestic and international airline activity data, the Western Sydney International Master Plan 2025 to 2045, Sydney Airport's published planning endpoints, and the Sydney Airport Northern Winter 2025 slot report.</p>
+      <p>Each annual observation covers April of the preceding year through March of the stated year. National share equals an airport's passengers divided by all Australian airport passengers for the same market and period. An aircraft movement is one take-off or landing. Domestic covers Regular Public Transport including regional, counted at both airports, so figures represent airport activity rather than unique travellers.</p>
+      <p>Passenger change is separated into a contribution from aircraft movements and a contribution from passengers per movement using an exact two-factor Shapley decomposition. The two contributions sum to the observed change. Passengers per movement can rise through larger or fuller aircraft, which this data cannot separate, so no capacity conclusion is drawn.</p>
+      <p>Historical comparisons use the year ending March 2019 and the 2017 to 2019 average, with the 2010 to 2026 series as the primary view. The redistribution result was tested after excluding Brisbane and Perth. Passenger, movement and occupancy identities were reconciled across stages.</p>
+      <p>Concentration is measured as a Herfindahl index across the reported airports. Passenger activity became about 4% less concentrated at the national level, about 6% in domestic and regional, and about 3% in international, than in 2019.</p>
+      <p>The analysis uses published forecasts for arithmetic. It does not endorse them, and it creates no WSI capture rate, practical Sydney Airport capacity estimate, or independent allocation between the airports. It traces how growth shifted. It does not produce a new forecast.</p>
+      <p><strong>A note on Sydney Airport's reported 95%.</strong> That figure tracks how often airlines operated the slots they held under the retention system, not how full the airport is. During Northern Winter 2025 Sydney Airport averaged about 50 gate movements per non-curfew hour, rising to 67 in the 9am hour, with airlines retaining 98.6% of domestic peak slot series. Pressure concentrates at particular times, not evenly across the day. This describes the operating setting and takes no position on the cap or curfew.</p>
+      <p>Figures current to the year ending March 2026 and updated at each BITRE release.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section engage">
+  <div class="section-label">Engagement</div>
+  <div class="content">
+    <div class="reading">
+      <p>The full model is the independent, whole-system view: every airport decomposed on a validated public basis, and your position within it. Built for investors, government, tourism bodies and operators who need the comparable national picture.</p>
+      <p class="engage-link"><a href="mailto:rkohli.link@outlook.com?subject=The%20Growth%20Test">Request the national view →</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div></div>
+  <div>
+    <p>Source: Audited BITRE airport passenger and aircraft-movement data, rolling years ending March 2010 to 2026; domestic and international airline activity data; Western Sydney International Master Plan 2025 to 2045; Sydney Airport published planning endpoints; Sydney Airport Northern Winter 2025 slot report. Directional analysis, not a forecast.</p>
+    <p>This publication is provided for general informational and analytical purposes only. It should not be relied upon as the sole basis for commercial, investment, policy or operational decisions.</p>
+    <p class="footer-contact"><span>Analysis, modelling framework and interactive tools: Rahul Kohli</span><span class="sep">·</span><a href="https://rkohli.link/linkedin-rahul" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+    <p>© 2026 Rahul Kohli. All rights reserved in relation to the original analytical framework, written content, visual presentation and source code.</p>
+  </div>
+</footer>
+</div>
+
+<script>
+window.addEventListener('message',function(e){
+  var d=e.data; if(!d||d.type!=='gt-frame-height')return;
+  var id=d.frame==='study'?'studyFrame':d.frame==='mix'?'mixFrame':null;
+  if(!id)return;
+  var f=document.getElementById(id);
+  if(f&&d.height&&d.height>0){f.style.height=(d.height+2)+'px';}
+});
+</script>
+</body>
+</html>

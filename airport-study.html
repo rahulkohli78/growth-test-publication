@@ -1,0 +1,180 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Australian Airport Portfolio Study</title>
+<style>
+:root{--bg:#F1F0E9;--panel:#FBFAF6;--panel2:#E9E7DE;--ink:#282D2A;--muted:#5F665F;--rule:#D8D5CC;--up:#1F7A6B;--up-d:#145447;--down:#A65A2E;--down-d:#7C4520;--neutral:#777970;--navy:#173A5E;}
+@media(prefers-color-scheme:dark){:root{--bg:#141815;--panel:#1D231F;--panel2:#28302A;--ink:#E9ECE6;--muted:#9AA39A;--rule:#333B34;--up:#49A892;--up-d:#6FC3AE;--down:#CE8552;--down-d:#E0A276;--neutral:#8b8f86;--navy:#5B8FC2;}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:34px 20px 80px}
+.eyebrow{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-size:25px;letter-spacing:-0.02em;font-weight:650;line-height:1.15;margin-bottom:8px}
+.sub{font-size:15px;color:var(--muted);max-width:58ch;margin-bottom:22px}
+.hero{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:20px 16px 14px;margin-bottom:14px}
+.herohead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 6px 10px}
+.herotitle{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.seg button{font-family:ui-monospace,monospace;font-size:11px;padding:8px 12px;border:none;background:var(--panel);color:var(--muted);cursor:pointer;border-right:1px solid var(--rule);white-space:nowrap;flex:1}
+.seg button:last-child{border-right:none}.seg button.on{background:var(--navy);color:#fff}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.slabel{font-family:ui-monospace,monospace;font-size:11px;fill:var(--ink)}
+.sval{font-family:ui-monospace,monospace;font-size:11px;font-weight:700}
+.stiny{font-family:ui-monospace,monospace;font-size:9.5px;fill:var(--muted)}
+.saxis{font-family:ui-monospace,monospace;font-size:11px;font-weight:700;fill:var(--ink)}
+.hnote{font-family:ui-monospace,monospace;font-size:10px;fill:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 6px 0;font-family:ui-monospace,monospace;font-size:11px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:14px;height:3px;display:inline-block}
+.finding{font-size:15px;font-weight:600;line-height:1.45;margin:16px 4px 26px}
+.sectionlabel{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 2px 10px}
+.pickrow{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.pick{flex:1;min-width:150px}
+.pick label{display:block;font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.pick select{width:100%;font-family:inherit;font-size:14px;padding:9px 10px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:5px;cursor:pointer}
+.cards{display:flex;gap:12px;flex-wrap:wrap}
+.card{flex:1;min-width:230px;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px 18px 16px}
+.card.hi{border-color:var(--navy)}
+.cnm{font-size:18px;font-weight:650;margin-bottom:1px}.cnm .c{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);margin-left:5px}
+.crole{font-family:ui-monospace,monospace;font-size:10px;color:var(--muted);margin-bottom:14px}
+.cbig{font-family:ui-monospace,monospace;font-size:26px;font-weight:700;line-height:1;margin-bottom:2px}
+.cbiglab{font-family:ui-monospace,monospace;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:16px}
+.crow{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-top:1px solid var(--rule);font-size:13px}
+.crow .k{color:var(--muted)}.crow .v{font-family:ui-monospace,monospace;font-weight:700}
+.cstory{font-size:13px;line-height:1.5;color:var(--muted);margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.door{margin-top:20px;background:var(--panel);border:1px solid var(--navy);border-radius:10px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.door .t{font-size:15px;font-weight:650;line-height:1.3}.door .d{font-size:13px;color:var(--muted);margin-top:3px}
+.door a{background:var(--navy);color:#fff;font-family:ui-monospace,monospace;font-size:12px;padding:11px 16px;border-radius:6px;text-decoration:none;white-space:nowrap}
+.panel2{display:none;margin-top:12px;background:var(--panel);border:1px solid var(--navy);border-radius:10px;padding:20px}
+.panel2.on{display:block}
+.panel2 .t{font-size:15px;font-weight:650;margin-bottom:6px}
+.panel2 p{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px;max-width:60ch}
+.panel2 .mail{display:inline-block;font-family:ui-monospace,monospace;font-size:13px;color:#fff;background:var(--navy);padding:11px 16px;border-radius:6px;text-decoration:none}
+.foot{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted);line-height:1.6}
+.foot .footh{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.foot p{margin:0 0 4px;max-width:64ch}
+@media(max-width:560px){.wrap{padding:24px 14px 60px}.slabel,.sval{font-size:13px}.stiny{font-size:11px}}
+</style></head><body>
+<div class="wrap">
+<div class="eyebrow">Aviation system analysis</div>
+<h1>Where Australia's air travel growth went</h1>
+<div class="sub">Between 2019 and 2026, national passenger growth spread across more airports. Some gateways gained share, others ceded it while still growing.</div>
+
+<div class="hero">
+  <div class="herotitle" style="margin:0 6px 8px">Share of national passengers · 2019 to 2026</div>
+  <div class="seg" id="heroSeg" style="margin:0 6px 12px;display:flex"><button data-s="total" class="on">All passengers</button><button data-s="domestic">Domestic</button><button data-s="international">International</button></div>
+  <svg id="slope" viewBox="0 0 620 560"></svg>
+  <div class="legend"><span><i style="background:var(--up)"></i>gained share</span><span><i style="background:var(--down)"></i>ceded share</span><span><i style="background:var(--neutral)"></i>broadly flat</span></div>
+</div>
+<div class="finding" id="heroFinding"></div>
+<div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);margin:-14px 4px 24px;line-height:1.5">2019 is the year ending March 2019, the last full pre-COVID year. The finding also holds against the 2017 to 2019 average. 2026 is the year ending March 2026.</div>
+
+<div class="sectionlabel">Compare two airports</div>
+<div class="pickrow">
+  <div class="pick"><label>Left</label><select id="selA"></select></div>
+  <div class="pick"><label>Right</label><select id="selB"></select></div>
+</div>
+<div class="cards"><div class="card hi" id="cardA"></div><div class="card" id="cardB"></div></div>
+
+<div class="door" id="door">
+  <div><div class="t">The full model, under engagement.</div><div class="d">The independent, whole-system view: every airport decomposed on a validated public basis, and your position within it. Built for investors, government, tourism bodies and operators who need the comparable national picture.</div></div>
+  <a href="#" id="engageBtn">Enquire →</a>
+</div>
+<div class="panel2" id="engagePanel">
+  <div class="t">Work together</div>
+  <p>Tell me the airport, market or decision you're weighing, and I'll come back on how the model can support it.</p>
+  <a class="mail" href="mailto:rkohli.link@outlook.com?subject=The%20Growth%20Test%20%2D%20engagement%20enquiry">rkohli.link@outlook.com</a>
+</div>
+<div class="foot">
+  <div class="footh">How to read this</div>
+  <p>Each airport's share is its passengers as a percentage of all Australian airport passengers in the same market and period. The chart shows the change in that share between 2019 and 2026 in percentage points. A smaller share while passenger numbers grow reflects growth spreading across more airports, not a decline.</p>
+  <div class="footh">What it shows and does not</div>
+  <p>This traces where national passenger growth landed. It does not establish where the passengers came from, and it takes no position on airport capacity, caps or curfews. The comparison cards split each airport's passenger change into a part from aircraft movements and a part from passengers per movement; passengers per movement can rise through larger or fuller aircraft, which this data cannot separate.</p>
+  <div class="footh">Source and method</div>
+  <p>Audited BITRE airport passenger and aircraft-movement data, rolling years ending March 2010 to 2026. An aircraft movement is one take-off or landing. Domestic covers Regular Public Transport including regional, counted at both airports, so figures represent airport activity rather than unique travellers. Directional analysis, not a forecast. Figures current to the year ending March 2026 and updated manually at each BITRE release. Full model, decomposition and validation available under engagement.</p>
+</div>
+</div>
+<script>
+const D={"iata":{"SYDNEY":"SYD","MELBOURNE":"MEL","BRISBANE":"BNE","PERTH":"PER","ADELAIDE":"ADL","GOLD COAST":"OOL","CAIRNS":"CNS","CANBERRA":"CBR","HOBART":"HBA","DARWIN":"DRW","SUNSHINE COAST":"MCY","TOWNSVILLE":"TSV","LAUNCESTON":"LST","NEWCASTLE":"NTL","MACKAY":"MKY","KARRATHA":"KTA","BALLINA":"BNK","HAMILTON ISLAND":"HTI","PROSERPINE":"PPP","ROCKHAMPTON":"ROK"},"city":{"SYDNEY":"Sydney Airport","MELBOURNE":"Melbourne","BRISBANE":"Brisbane","PERTH":"Perth","ADELAIDE":"Adelaide","GOLD COAST":"Gold Coast","CAIRNS":"Cairns","CANBERRA":"Canberra","HOBART":"Hobart","DARWIN":"Darwin","SUNSHINE COAST":"Sunshine Coast","TOWNSVILLE":"Townsville","LAUNCESTON":"Launceston","NEWCASTLE":"Newcastle","MACKAY":"Mackay","KARRATHA":"Karratha","BALLINA":"Ballina","HAMILTON ISLAND":"Hamilton Island","PROSERPINE":"Proserpine","ROCKHAMPTON":"Rockhampton"},"sectors":{"total":{"ADELAIDE":{"s19":5.132,"s26":5.253,"v26":8.7365,"ppm26":115,"me":-0.279,"ie":0.674,"dP":0.395,"named":true},"BALLINA":{"s19":0.329,"s26":0.351,"v26":0.583,"ppm26":138,"me":-0.039,"ie":0.087,"dP":0.048,"named":false},"BRISBANE":{"s19":14.431,"s26":14.984,"v26":24.9195,"ppm26":126,"me":0.945,"ie":0.517,"dP":1.461,"named":true},"CAIRNS":{"s19":2.998,"s26":2.815,"v26":4.681,"ppm26":100,"me":0.054,"ie":-0.247,"dP":-0.193,"named":true},"CANBERRA":{"s19":1.992,"s26":1.682,"v26":2.7965,"ppm26":74,"me":-0.177,"ie":-0.265,"dP":-0.441,"named":true},"DARWIN":{"s19":1.217,"s26":1.175,"v26":1.9542,"ppm26":73,"me":0.083,"ie":-0.107,"dP":-0.024,"named":false},"GOLD COAST":{"s19":3.947,"s26":3.844,"v26":6.3929,"ppm26":160,"me":-0.117,"ie":0.095,"dP":-0.022,"named":true},"HAMILTON ISLAND":{"s19":0.261,"s26":0.293,"v26":0.4868,"ppm26":131,"me":-0.103,"ie":0.166,"dP":0.063,"named":false},"HOBART":{"s19":1.656,"s26":1.758,"v26":2.9241,"ppm26":142,"me":0.144,"ie":0.087,"dP":0.231,"named":false},"KARRATHA":{"s19":0.273,"s26":0.431,"v26":0.7166,"ppm26":108,"me":0.059,"ie":0.214,"dP":0.273,"named":false},"LAUNCESTON":{"s19":0.85,"s26":0.883,"v26":1.4687,"ppm26":103,"me":-0.097,"ie":0.184,"dP":0.087,"named":false},"MACKAY":{"s19":0.499,"s26":0.566,"v26":0.9412,"ppm26":86,"me":0.037,"ie":0.094,"dP":0.13,"named":false},"MELBOURNE":{"s19":22.734,"s26":22.219,"v26":36.9512,"ppm26":154,"me":-0.353,"ie":0.35,"dP":-0.004,"named":true},"NEWCASTLE":{"s19":0.774,"s26":0.764,"v26":1.271,"ppm26":97,"me":-0.094,"ie":0.107,"dP":0.012,"named":false},"PERTH":{"s19":7.641,"s26":8.91,"v26":14.8174,"ppm26":139,"me":1.807,"ie":0.59,"dP":2.397,"named":true},"PROSERPINE":{"s19":0.264,"s26":0.341,"v26":0.5677,"ppm26":146,"me":0.138,"ie":0,"dP":0.138,"named":false},"ROCKHAMPTON":{"s19":0.34,"s26":0.388,"v26":0.6454,"ppm26":70,"me":-0.025,"ie":0.117,"dP":0.093,"named":false},"SUNSHINE COAST":{"s19":0.758,"s26":1.052,"v26":1.7494,"ppm26":158,"me":0.378,"ie":0.139,"dP":0.517,"named":false},"SYDNEY":{"s19":27.267,"s26":25.82,"v26":42.9399,"ppm26":145,"me":-3.525,"ie":2.141,"dP":-1.384,"named":true},"TOWNSVILLE":{"s19":0.974,"s26":0.994,"v26":1.6533,"ppm26":70,"me":-0.014,"ie":0.084,"dP":0.069,"named":false}},"domestic":{"ADELAIDE":{"s19":6.048,"s26":6.228,"v26":7.5069,"ppm26":109,"me":-0.421,"ie":0.622,"dP":0.201,"named":true},"BALLINA":{"s19":0.443,"s26":0.484,"v26":0.583,"ppm26":138,"me":-0.039,"ie":0.087,"dP":0.048,"named":false},"BRISBANE":{"s19":14.318,"s26":14.721,"v26":17.7443,"ppm26":110,"me":0.656,"ie":-0.209,"dP":0.447,"named":true},"CAIRNS":{"s19":3.491,"s26":3.324,"v26":4.007,"ppm26":95,"me":0.065,"ie":-0.275,"dP":-0.211,"named":true},"CANBERRA":{"s19":2.606,"s26":2.29,"v26":2.7607,"ppm26":74,"me":-0.099,"ie":-0.289,"dP":-0.388,"named":true},"DARWIN":{"s19":1.451,"s26":1.37,"v26":1.6516,"ppm26":69,"me":-0.009,"ie":-0.092,"dP":-0.101,"named":false},"GOLD COAST":{"s19":4.487,"s26":4.679,"v26":5.6405,"ppm26":160,"me":0.094,"ie":0.126,"dP":0.22,"named":true},"HAMILTON ISLAND":{"s19":0.351,"s26":0.404,"v26":0.4868,"ppm26":131,"me":-0.103,"ie":0.166,"dP":0.063,"named":false},"HOBART":{"s19":2.229,"s26":2.408,"v26":2.903,"ppm26":142,"me":0.126,"ie":0.084,"dP":0.21,"named":true},"KARRATHA":{"s19":0.367,"s26":0.594,"v26":0.7166,"ppm26":108,"me":0.059,"ie":0.214,"dP":0.273,"named":false},"LAUNCESTON":{"s19":1.143,"s26":1.218,"v26":1.4687,"ppm26":103,"me":-0.097,"ie":0.184,"dP":0.087,"named":false},"MACKAY":{"s19":0.671,"s26":0.781,"v26":0.9412,"ppm26":86,"me":0.037,"ie":0.094,"dP":0.13,"named":false},"MELBOURNE":{"s19":21.263,"s26":20.341,"v26":24.5192,"ppm26":135,"me":-1.128,"ie":-0.04,"dP":-1.168,"named":true},"NEWCASTLE":{"s19":1.036,"s26":1.033,"v26":1.2446,"ppm26":97,"me":-0.1,"ie":0.093,"dP":-0.008,"named":false},"PERTH":{"s19":6.678,"s26":7.704,"v26":9.2857,"ppm26":119,"me":0.924,"ie":0.294,"dP":1.219,"named":true},"PROSERPINE":{"s19":0.355,"s26":0.471,"v26":0.5677,"ppm26":146,"me":0.138,"ie":0,"dP":0.138,"named":false},"ROCKHAMPTON":{"s19":0.458,"s26":0.535,"v26":0.6454,"ppm26":70,"me":-0.025,"ie":0.117,"dP":0.093,"named":false},"SUNSHINE COAST":{"s19":1.008,"s26":1.402,"v26":1.6896,"ppm26":159,"me":0.334,"ie":0.137,"dP":0.472,"named":false},"SYDNEY":{"s19":22.784,"s26":21.091,"v26":25.4223,"ppm26":120,"me":-3.154,"ie":1.052,"dP":-2.103,"named":true},"TOWNSVILLE":{"s19":1.308,"s26":1.372,"v26":1.6533,"ppm26":70,"me":-0.007,"ie":0.081,"dP":0.074,"named":false}},"international":{"ADELAIDE":{"s19":2.481,"s26":2.687,"v26":1.2296,"ppm26":189,"me":0.305,"ie":-0.112,"dP":0.194,"named":true},"BRISBANE":{"s19":14.758,"s26":15.678,"v26":7.1752,"ppm26":198,"me":0.308,"ie":0.706,"dP":1.014,"named":true},"CAIRNS":{"s19":1.572,"s26":1.473,"v26":0.674,"ppm26":148,"me":-0.019,"ie":0.037,"dP":0.018,"named":false},"CANBERRA":{"s19":0.214,"s26":0.078,"v26":0.0358,"ppm26":77,"me":-0.07,"ie":0.016,"dP":-0.054,"named":false},"DARWIN":{"s19":0.539,"s26":0.661,"v26":0.3026,"ppm26":101,"me":0.142,"ie":-0.065,"dP":0.077,"named":false},"GOLD COAST":{"s19":2.384,"s26":1.644,"v26":0.7524,"ppm26":164,"me":-0.221,"ie":-0.022,"dP":-0.243,"named":true},"HOBART":{"s19":null,"s26":0.046,"v26":0.021,"ppm26":160,"me":null,"ie":null,"dP":null,"named":false},"MELBOURNE":{"s19":26.989,"s26":27.164,"v26":12.432,"ppm26":213,"me":1.3,"ie":-0.135,"dP":1.165,"named":true},"NEWCASTLE":{"s19":0.016,"s26":0.058,"v26":0.0264,"ppm26":189,"me":0.01,"ie":0.01,"dP":0.02,"named":false},"PERTH":{"s19":10.427,"s26":12.087,"v26":5.5316,"ppm26":197,"me":1.035,"ie":0.144,"dP":1.179,"named":true},"SUNSHINE COAST":{"s19":0.034,"s26":0.131,"v26":0.0599,"ppm26":142,"me":0.039,"ie":0.007,"dP":0.046,"named":false},"SYDNEY":{"s19":40.239,"s26":38.276,"v26":17.5176,"ppm26":209,"me":0.408,"ie":0.31,"dP":0.719,"named":true},"TOWNSVILLE":{"s19":0.01,"s26":null,"v26":null,"ppm26":null,"me":null,"ie":null,"dP":null,"named":false}}}};const IATA=D.iata,CITY=D.city;
+let heroSec='total';
+const cap=a=>CITY[a]||(a[0]+a.slice(1).toLowerCase());
+const f1=v=>{const r=Math.round(v*10)/10;return (r===0||Object.is(r,0))?'0.0':(r>0?'+':'')+r.toFixed(1);};
+const SHARE_TOL=0.10,PASS_TOL=0.05;
+function dirShare(v){return v>SHARE_TOL?'up':v<-SHARE_TOL?'down':'flat';}
+function colShare(v){const d=dirShare(v);return d==='up'?'var(--up)':d==='down'?'var(--down)':'var(--neutral)';}
+
+function drawSlope(){
+  const aps=D.sectors[heroSec];
+  let all=Object.entries(aps).map(([a,o])=>({a,name:cap(a),chg:(o.s26!=null&&o.s19!=null)?o.s26-o.s19:null,s26:o.s26})).filter(r=>r.chg!=null);
+  all.sort((x,y)=>y.s26-x.s26);
+  let rows;
+  if(all.length<=12){rows=all.slice();}                       // few enough: show all individually
+  else{const topBySize=all.slice(0,10),rest=all.slice(10);
+    const rc=rest.reduce((t,r)=>t+r.chg,0);
+    rows=topBySize.concat([{a:'__OTHER__',name:'Other '+rest.length+' airports',chg:rc,grp:true}]);}
+  rows.sort((x,y)=>y.chg-x.chg);
+  const n=rows.length;
+  const W=620,rowH=30,padT=36,padB=44,H=padT+n*rowH+padB;
+  const L=150,R=W-58,mid=(L+R)/2;
+  const maxA=Math.max(0.6,...rows.map(r=>Math.abs(r.chg)))*1.1;
+  const X=v=>mid+v/maxA*(R-mid);
+  let g='';
+  g+=`<line x1="${mid}" y1="${padT-6}" x2="${mid}" y2="${H-padB+2}" stroke="var(--ink)" stroke-width="1.4"/>`;
+  g+=`<text x="${mid}" y="${padT-12}" text-anchor="middle" class="stiny">no change</text>`;
+  g+=`<text x="${R}" y="${padT-12}" text-anchor="end" class="stiny">gained →</text>`;
+  g+=`<text x="${L+4}" y="${padT-12}" class="stiny">← ceded</text>`;
+  rows.forEach((it,i)=>{
+    const cy=padT+i*rowH+rowH/2;const col=it.grp?"var(--up)":colShare(it.chg);const x=X(it.chg);
+    const x0=Math.min(mid,x),w=Math.abs(x-mid);
+    g+=`<rect x="${x0.toFixed(1)}" y="${(cy-7).toFixed(1)}" width="${Math.max(w,1).toFixed(1)}" height="14" rx="2" fill="${col}" opacity="${it.grp?0.5:1}"/>`;
+    g+=`<text x="${L-12}" y="${(cy+3.5).toFixed(1)}" text-anchor="end" class="${it.grp?"stiny":"slabel"}">${it.name}</text>`;
+    g+=`<text x="${(it.chg>=0?x+6:x-6).toFixed(1)}" y="${(cy+3.5).toFixed(1)}" text-anchor="${it.chg>=0?'start':'end'}" class="sval" fill="${col}">${f1(it.chg)}</text>`;
+  });
+  g+=`<text x="${mid}" y="${H-14}" text-anchor="middle" class="hnote">share change since 2019 (percentage points)</text>`;
+  document.getElementById('slope').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  document.getElementById('slope').innerHTML=g;
+  const up=rows.filter(r=>r.chg>SHARE_TOL).slice(0,2).map(r=>r.name);
+  const dn=rows.filter(r=>r.chg<-SHARE_TOL).slice(-2).reverse().map(r=>r.name);
+  document.getElementById('heroFinding').textContent=`${dn.join(' and ')} ceded national share since 2019, while ${up.join(' and ')} and the smaller airports gained it. The system spread growth more widely.`;
+}
+
+function cardHTML(a,hi){
+  const o=D.sectors[heroSec][a];if(!o)return `<div class="crole">Not reported in this market.</div>`;
+  const chg=o.s26-o.s19,col=colShare(chg);
+  const named=o.named,anchor=['SYDNEY','MELBOURNE','BRISBANE','PERTH'].includes(a);
+  const role=anchor?'National gateway':named?'Major airport':'Airport';
+  let story;
+  if(o.me==null)story='';
+  else if((o.me<0)!==(o.ie<0)){
+    const big=Math.abs(o.me)>=Math.abs(o.ie)?['aircraft movements',o.me]:['passengers per movement',o.ie];
+    const sm=Math.abs(o.me)>=Math.abs(o.ie)?['passengers per movement',o.ie]:['aircraft movements',o.me];
+    story=`${big[1]<0?'Fewer':'More'} ${big[0]} ${big[1]<0?'reduced':'added'} passengers; ${sm[1]>=0?'more':'fewer'} ${sm[0]} ${sm[1]>=0?'offset':'deepened'} part of it.`;
+  } else if(Math.abs(o.dP)<PASS_TOL){story='Passenger activity was broadly unchanged.';}
+  else {story=`Both aircraft movements and passengers per movement ${o.dP>=0?'added to':'reduced'} activity.`;}
+  return `<div class="cnm">${cap(a)}<span class="c">${IATA[a]||''}</span></div><div class="crole">${role}</div>
+    <div class="cbig" style="color:${col}">${f1(chg)}pt</div><div class="cbiglab">Share change since 2019</div>
+    <div class="crow"><span class="k">Share 2026</span><span class="v">${o.s26.toFixed(1)}%</span></div>
+    <div class="crow"><span class="k">Passengers 2026</span><span class="v">${o.v26.toFixed(1)}m</span></div>
+    <div class="crow"><span class="k">Pax per movement</span><span class="v">${o.ppm26}</span></div>
+    <div class="cstory">${story}</div>`;
+}
+function renderCards(){
+  document.getElementById('cardA').innerHTML=cardHTML(document.getElementById('selA').value,true);
+  document.getElementById('cardB').innerHTML=cardHTML(document.getElementById('selB').value,false);
+}
+function fillSelectors(){
+  const aps=D.sectors[heroSec];
+  const names=Object.keys(aps).filter(a=>aps[a].s26!=null).sort((x,y)=>aps[y].v26-aps[x].v26);
+  for(const sel of ['selA','selB']){const el=document.getElementById(sel);const cur=el.value;
+    el.innerHTML=names.map(a=>`<option value="${a}">${cap(a)} (${IATA[a]||''})</option>`).join('');
+    if(names.includes(cur))el.value=cur;}
+}
+document.getElementById('heroSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;heroSec=b.dataset.s;
+  document.querySelectorAll('#heroSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  drawSlope();fillSelectors();renderCards();};
+document.getElementById('selA').onchange=renderCards;
+document.getElementById('selB').onchange=renderCards;
+// init
+drawSlope();fillSelectors();
+document.getElementById('selA').value='SYDNEY';document.getElementById('selB').value='MELBOURNE';
+renderCards();
+document.getElementById('engageBtn').onclick=function(e){e.preventDefault();document.getElementById('engagePanel').classList.toggle('on');};
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawSlope,150);});
+</script></body></html>

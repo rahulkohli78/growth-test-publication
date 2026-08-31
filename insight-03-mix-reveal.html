@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Two Forecasts, Two Shapes</title>
+<style>
+:root{--bg:#F1F0E9;--panel:#FBFAF6;--ink:#282D2A;--muted:#5F665F;--rule:#D8D5CC;--navy:#173A5E;--blue:#1F4E79;--gold:#C79A3B;--up:#1F7A6B;--down:#A65A2E;}
+@media(prefers-color-scheme:dark){:root{--bg:#141815;--panel:#1D231F;--ink:#E9ECE6;--muted:#9AA39A;--rule:#333B34;--navy:#5B8FC2;--blue:#5B8FC2;--gold:#D9B45C;--up:#49A892;--down:#CE8552;}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:600px;margin:0 auto;padding:32px 20px 60px}
+.eyebrow{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+h1{font-size:21px;font-weight:650;line-height:1.25;letter-spacing:-0.01em;margin-bottom:8px}
+.sub{font-size:14px;color:var(--muted);line-height:1.5;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:22px 20px}
+svg{display:block;width:100%;height:auto}
+.btn{margin-top:14px;font-family:ui-monospace,monospace;font-size:12px;padding:11px 16px;background:var(--navy);color:#fff;border:none;border-radius:6px;cursor:pointer;width:100%}
+.legend{display:flex;gap:16px;margin-top:12px;flex-wrap:wrap;font-family:ui-monospace,monospace;font-size:11px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--muted);line-height:1.6}
+.foot b{color:var(--ink);font-weight:600}
+</style></head><body>
+<div class="wrap">
+<div class="eyebrow">Aviation system analysis · Insight 03</div>
+<h1>Two forecasts agree on the total. They disagree on the shape.</h1>
+<div class="sub">The published plans for Sydney Airport and Western Sydney International together reach 91.9 million passengers in 2045. An independent Sydney basin scenario reaches about 89.0 million. The totals sit 3.3% apart. Tap to split each total into its domestic and international share.</div>
+<div class="card"><div id="stage"></div><button class="btn" id="btn">Look inside the totals →</button></div>
+<div class="legend"><span><i style="background:var(--blue)"></i>Domestic + regional</span><span><i style="background:var(--gold)"></i>International</span></div>
+<div class="foot">
+<b>Plans</b> combines Sydney Airport's published planning endpoints with the Western Sydney International Master Plan 2025 to 2045. <b>Basin scenario</b> is an independent projection of Sydney basin demand extending pre-COVID national growth; it tests the scale and mix of catchment growth and does not divide passengers between the two airports. Figures in millions of passengers, 2045. Directional comparison of published cases, not a forecast.
+</div>
+</div>
+<script>
+const BLUE='var(--blue)',GOLD='var(--gold)',NAVY='var(--navy)',MUT='var(--muted)',INK='var(--ink)',UP='var(--up)',DOWN='var(--down)',RULE='var(--rule)';
+const stage=document.getElementById('stage'),btn=document.getElementById('btn');
+const X0=118,MAXW=380,SC=v=>v/92*MAXW;
+function row(y,total,dom,intl,label,split){
+  const w=SC(total);
+  if(!split) return `<text x="0" y="${y+23}" font-family="ui-monospace,monospace" font-size="11" fill="${MUT}">${label}</text><rect x="${X0}" y="${y}" width="${w.toFixed(1)}" height="36" rx="2" fill="${NAVY}"/><text x="${X0+w+8}" y="${y+23}" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="${NAVY}">${total}m</text>`;
+  const wd=SC(dom),wi=SC(intl);
+  return `<text x="0" y="${y+23}" font-family="ui-monospace,monospace" font-size="11" fill="${MUT}">${label}</text>`+
+    `<rect x="${X0}" y="${y}" width="${wd.toFixed(1)}" height="36" fill="${BLUE}"/>`+
+    `<rect x="${(X0+wd).toFixed(1)}" y="${y}" width="${wi.toFixed(1)}" height="36" fill="${GOLD}"/>`+
+    `<rect x="${X0}" y="${y}" width="${(wd+wi).toFixed(1)}" height="36" fill="none" stroke="${INK}" stroke-width="0.5" rx="2"/>`+
+    `<text x="${(X0+wd/2).toFixed(1)}" y="${y+23}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#fff">${dom}</text>`+
+    `<text x="${(X0+wd+wi/2).toFixed(1)}" y="${y+23}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#fff">${intl}</text>`+
+    `<text x="${(X0+wd+wi+8).toFixed(1)}" y="${y+23}" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="${NAVY}">${total}m</text>`;
+}
+function view(split){
+  let s=`<svg viewBox="0 0 560 ${split?205:150}" width="100%">`;
+  s+=`<text x="0" y="12" font-family="ui-monospace,monospace" font-size="10" fill="${MUT}">TOTAL PASSENGERS, 2045</text>`;
+  s+=row(28,91.9,44.4,47.5,'Plans',split);
+  s+=row(84,89.0,37.9,51.1,'Basin',split);
+  if(split){
+    s+=`<line x1="${X0}" y1="134" x2="540" y2="134" stroke="${RULE}"/>`;
+    s+=`<text x="${X0}" y="156" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700" fill="${UP}">Plans carry +17% domestic</text>`;
+    s+=`<text x="${X0}" y="176" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700" fill="${DOWN}">and -7% international than the basin scenario</text>`;
+    s+=`<text x="0" y="200" font-family="ui-monospace,monospace" font-size="10.5" fill="${MUT}">The totals nearly reconcile. The shape of growth does not.</text>`;
+  } else {
+    s+=`<text x="${X0}" y="142" font-family="ui-monospace,monospace" font-size="11" fill="${MUT}">Nearly identical. 3.3% apart.</text>`;
+  }
+  return s+`</svg>`;
+}
+let open=false;stage.innerHTML=view(false);
+btn.onclick=()=>{open=!open;stage.innerHTML=view(open);btn.textContent=open?'← Close':'Look inside the totals →';};
+</script></body></html>
